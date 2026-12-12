@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dr. Nutdanai Neti — Hand & Microsurgery Specialist | Bangkok</title>
+  <meta name="description" content="Dr. Nutdanai Neti, MD — Hand & Microsurgery Specialist at Siriraj Hospital. Expertise in endoscopic carpal tunnel release, trigger finger, and De Quervain's tenosynovitis.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #8aab8a;
+      --green-light: rgba(138,171,138,0.15);
+      --charcoal: #2d3436;
+      --bg: #fafaf8;
+      --text-sub: #636e72;
+      --radius: 14px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--charcoal);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px;
+      background: rgba(45,52,54,0.95);
+      backdrop-filter: blur(8px);
+      gap: 12px;
+    }
+
+    .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+    .nav-brand img { height: 28px; filter: brightness(0) invert(1); opacity: 0.9; }
+    .nav-brand span { color: white; font-size: 0.88rem; font-weight: 600; letter-spacing: 0.03em; opacity: 0.9; white-space: nowrap; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: rgba(255,255,255,0.65);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover { color: var(--green); }
+
+    .nav-cta {
+      text-decoration: none;
+      background: var(--green);
+      color: white !important;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 20px;
+      white-space: nowrap;
+      transition: opacity 0.2s;
+      flex-shrink: 0;
+    }
+
+    .nav-cta:hover { opacity: 0.85; }
+
+    .nav-back {
+      text-decoration: none;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+    }
+
+    /* ── FLOATING LINE BUTTON ── */
+    .float-line {
+      position: fixed;
+      bottom: 24px;
+      right: 20px;
+      z-index: 200;
+      background: #06C755;
+      color: white;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 4px 20px rgba(6,199,85,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .float-line:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(6,199,85,0.5);
+    }
+
+    @media (max-width: 480px) {
+      .float-line span { display: none; }
+      .float-line { padding: 14px; border-radius: 50%; }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100svh;
+      background: var(--charcoal);
+      display: flex;
+      align-items: flex-end;
+      position: relative;
+      overflow: hidden;
+      padding-top: 64px;
+    }
+
+    .hero-photo {
+      position: absolute;
+      bottom: 0;
+      top: 56px;
+      right: -2%;
+      height: auto;
+      max-height: 820px;
+      object-fit: contain;
+      object-position: bottom center;
+      mix-blend-mode: multiply;
+      opacity: 1;
+    }
+
+    /* large faint "HAND" text as background texture */
+    .hero::after {
+      content: 'HAND';
+      position: absolute;
+      right: -40px;
+      bottom: -30px;
+      font-size: clamp(180px, 30vw, 320px);
+      font-weight: 800;
+      color: rgba(255,255,255,0.04);
+      letter-spacing: -0.05em;
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* green accent line */
+    .hero::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: var(--green);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 32px 60px;
+      max-width: 560px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--green);
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 5px 12px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      color: white;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 span { color: var(--green); }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.65);
+      margin-bottom: 36px;
+      max-width: 400px;
+      line-height: 1.6;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--green);
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 14px 28px;
+      border-radius: 50px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .hero-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(138,171,138,0.4);
+    }
+
+    /* scroll hint */
+    .scroll-hint {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.3);
+      font-size: 0.72rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .scroll-hint::after {
+      content: '';
+      width: 1px;
+      height: 32px;
+      background: rgba(255,255,255,0.2);
+    }
+
+    /* ── SECTIONS ── */
+    .content {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* full-bleed section wrapper */
+    .section-block {
+      width: 100%;
+      padding: 64px 24px;
+    }
+
+    .section-block-dark {
+      background: var(--charcoal);
+      color: white;
+    }
+
+    .section-block-dark .section-label { color: white; }
+
+    .section-block-alt {
+      background: #f0f0ec;
+    }
+
+    /* inner content width constraint */
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-inner-narrow {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-bottom: 24px;
+      scroll-margin-top: 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 32px;
+      height: 3px;
+      background: var(--green);
+      border-radius: 2px;
+    }
+
+    /* Education */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .edu-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      border-left: 3px solid var(--green);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .edu-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+
+    .edu-card strong {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 3px;
+    }
+
+    .edu-card span {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+    }
+
+    /* Expertise chips */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      background: var(--green-light);
+      color: var(--charcoal);
+      border: 1px solid rgba(138,171,138,0.3);
+      border-radius: 24px;
+      padding: 7px 16px;
+      font-size: 0.83rem;
+      font-weight: 500;
+    }
+
+    /* Schedule */
+    .schedule-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .schedule-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 14px;
+      align-items: start;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+
+    .schedule-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+      margin-top: 5px;
+    }
+
+    .schedule-card strong {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 3px;
+    }
+
+    .schedule-card span {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+    }
+
+    /* Videos */
+    .video-long {
+      display: grid;
+      gap: 16px;
+    }
+
+    .video-long iframe {
+      width: 100%;
+      aspect-ratio: 16/9;
+      border-radius: var(--radius);
+      border: none;
+      display: block;
+    }
+
+    .shorts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .shorts-grid iframe {
+      width: 100%;
+      aspect-ratio: 9/16;
+      border-radius: var(--radius);
+      border: none;
+      display: block;
+    }
+
+    @media (max-width: 480px) {
+      .shorts-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    }
+
+    /* Publications */
+    .pub-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pub-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+
+    .pub-card p {
+      font-size: 0.88rem;
+      line-height: 1.55;
+      margin-bottom: 8px;
+    }
+
+    .pub-card a {
+      font-size: 0.78rem;
+      color: var(--green);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .pub-card a:hover { text-decoration: underline; }
+
+    /* Contact / Social */
+    .social-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: white;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .social-btn:hover { transform: translateY(-1px); opacity: 0.9; }
+
+    .s-line   { background: #06C755; }
+    .s-fb     { background: #1877F2; }
+    .s-yt     { background: #FF0000; }
+    .s-tiktok { background: #111; }
+    .s-ig     { background: linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); }
+
+    /* Footer */
+    footer {
+      background: var(--charcoal);
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+      font-size: 0.75rem;
+      padding: 24px;
+    }
+
+    footer a { color: var(--green); text-decoration: none; }
+
+    /* Publication cards */
+    .pub-cards-grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .pub-cards-grid { grid-template-columns: 1fr 1fr 1fr; }
+    }
+
+    .pub-card-new {
+      background: white;
+      border-radius: var(--radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border-top: 3px solid var(--green);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .pub-card-new:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.1);
+    }
+
+    .pub-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .pub-journal {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    .pub-year {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      white-space: nowrap;
+      background: var(--green-light);
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    .pub-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--charcoal);
+    }
+
+    .pub-excerpt {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      line-height: 1.55;
+      flex: 1;
+    }
+
+    .pub-link {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--green);
+      margin-top: 4px;
+    }
+
+    /* Conditions */
+    .conditions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .condition-card {
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .condition-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+    }
+
+    .condition-card-img {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      object-position: center 10%;
+      display: block;
+      background: var(--charcoal);
+    }
+
+    .condition-card-img-placeholder {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background: linear-gradient(160deg, #3d4f3d 0%, var(--charcoal) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.15);
+      font-size: 0.75rem;
+    }
+
+    .condition-card-body {
+      padding: 18px 20px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .condition-card-body h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .condition-card-body .thai {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      margin-bottom: 10px;
+    }
+
+    .condition-card-body p {
+      font-size: 0.84rem;
+      color: var(--text-sub);
+      line-height: 1.55;
+      flex: 1;
+      margin-bottom: 14px;
+    }
+
+    .condition-learn {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    @media (max-width: 600px) {
+      .conditions-grid { grid-template-columns: 1fr; }
+      .condition-card { flex-direction: row; max-height: 160px; }
+      .condition-card-img, .condition-card-img-placeholder { width: 110px; aspect-ratio: unset; flex-shrink: 0; }
+      .condition-card-body { padding: 14px 16px; }
+    }
+
+    /* Maps */
+    .maps-grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .map-item {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    }
+
+    .map-item p {
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--charcoal);
+    }
+
+    .map-item span {
+      font-size: 0.75rem;
+      color: var(--text-sub);
+      font-weight: 400;
+    }
+
+    .map-item iframe {
+      width: 100%;
+      height: 220px;
+      border: none;
+      display: block;
+      border-radius: var(--radius);
+    }
+
+    @media (min-width: 768px) {
+      .maps-grid { grid-template-columns: 1fr 1fr 1fr; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (min-width: 768px) {
+      .hero-photo {
+        mix-blend-mode: normal;
+        opacity: 1;
+        /* on desktop show full photo cleanly */
+        filter: none;
+      }
+
+      .edu-grid { grid-template-columns: 1fr 1fr; }
+      .schedule-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-photo { right: -5%; height: 65%; opacity: 0.25; }
+      .hero-content { padding: 0 24px 48px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="nav-brand">
+      <img src="images/logo-icon.png" alt="Hand Solution">
+      <span>Hand Solution</span>
+    </a>
+    <div class="nav-links">
+      <a href="#conditions">Conditions</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#videos">Videos</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="https://lin.ee/QlhUYMn" class="nav-cta" target="_blank" rel="noopener">Book Now</a>
+  </nav>
+
+  <!-- Floating LINE button -->
+  <a href="https://lin.ee/QlhUYMn" class="float-line" target="_blank" rel="noopener">
+    <svg width="20" height="20" viewBox="0 0 48 48"><path d="M24 6C14.06 6 6 13.16 6 22c0 5.52 3.3 10.4 8.3 13.44-.3 1.1-1.06 4.04-1.22 4.66-.2.76.28 1.72 1.08 1.26.64-.38 8.46-5.6 11.44-7.56.78.1 1.58.2 2.4.2 9.94 0 18-7.16 18-16S33.94 6 24 6z" fill="white"/></svg>
+    <span>Book Consultation</span>
+  </a>
+
+  <!-- HERO -->
+  <section class="hero">
+    <img src="images/hero.png" alt="Dr. Nutdanai Neti" class="hero-photo">
+    <div class="hero-content">
+      <span class="hero-tag">Hand &amp; Microsurgery Specialist</span>
+      <h1>Dr. Nutdanai<br><span>Neti</span></h1>
+      <p class="hero-sub">Lecturer &amp; Consultant at Siriraj Hospital, Mahidol University — specialising in minimally invasive hand surgery.</p>
+      <a href="https://lin.ee/QlhUYMn" class="hero-cta" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 48 48"><path d="M24 6C14.06 6 6 13.16 6 22c0 5.52 3.3 10.4 8.3 13.44-.3 1.1-1.06 4.04-1.22 4.66-.2.76.28 1.72 1.08 1.26.64-.38 8.46-5.6 11.44-7.56.78.1 1.58.2 2.4.2 9.94 0 18-7.16 18-16S33.94 6 24 6z" fill="white"/></svg>
+        Book a Consultation
+      </a>
+    </div>
+    <div class="scroll-hint">scroll</div>
+  </section>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- CONDITIONS: white bg, full bleed, wide inner -->
+    <div class="section-block">
+      <div class="section-inner">
+        <div class="section-label" id="conditions">Conditions We Treat</div>
+        <div class="conditions-grid">
+
+          <a href="trigger-finger.html" class="condition-card">
+            <img src="images/tf-hero.webp" alt="Trigger Finger" class="condition-card-img"
+                 onerror="this.outerHTML='<div class=\'condition-card-img-placeholder\'>Photo coming soon</div>'">
+            <div class="condition-card-body">
+              <h3>Trigger Finger</h3>
+              <div class="thai">นิ้วล็อค</div>
+              <p>Your finger catches, clicks, or locks when bending — often stiffest in the morning.</p>
+              <span class="condition-learn">Learn more →</span>
+            </div>
+          </a>
+
+          <a href="carpal-tunnel.html" class="condition-card">
+            <img src="images/cts-hero.webp" alt="Carpal Tunnel Syndrome" class="condition-card-img"
+                 onerror="this.outerHTML='<div class=\'condition-card-img-placeholder\'>Photo coming soon</div>'">
+            <div class="condition-card-body">
+              <h3>Carpal Tunnel Syndrome</h3>
+              <div class="thai">พังผืดรัดเส้นประสาทข้อมือ</div>
+              <p>Numbness and tingling in the hand — worst at night or when holding a phone.</p>
+              <span class="condition-learn">Learn more →</span>
+            </div>
+          </a>
+
+          <a href="de-quervain.html" class="condition-card">
+            <img src="images/dqv-hero.webp" alt="De Quervain's Tenosynovitis" class="condition-card-img"
+                 onerror="this.outerHTML='<div class=\'condition-card-img-placeholder\'>Photo coming soon</div>'">
+            <div class="condition-card-body">
+              <h3>De Quervain's Tenosynovitis</h3>
+              <div class="thai">เดอกาแวง</div>
+              <p>Sharp pain at the base of the thumb when pinching or gripping.</p>
+              <span class="condition-learn">Learn more →</span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- SCHEDULE + MAPS: dark bg -->
+    <div class="section-block section-block-dark">
+      <div class="section-inner">
+        <div class="section-label" id="schedule">Where to Find Me</div>
+        <div class="schedule-grid" style="margin-bottom:40px;">
+          <div class="schedule-card" style="background:rgba(255,255,255,0.07); border-color:rgba(138,171,138,0.4);">
+            <div class="schedule-dot"></div>
+            <div>
+              <strong style="color:white;">Siriraj Hospital</strong>
+              <span style="color:rgba(255,255,255,0.6);">Tuesday · 09:00–12:00</span>
+            </div>
+          </div>
+          <div class="schedule-card" style="background:rgba(255,255,255,0.07); border-color:rgba(138,171,138,0.4);">
+            <div class="schedule-dot"></div>
+            <div>
+              <strong style="color:white;">SIPH (Siriraj Piyamaharajkarun)</strong>
+              <span style="color:rgba(255,255,255,0.6);">Wednesday · 09:00–12:00<br>Thursday · 16:00–19:00</span>
+            </div>
+          </div>
+          <div class="schedule-card" style="background:rgba(255,255,255,0.07); border-color:rgba(138,171,138,0.4);">
+            <div class="schedule-dot"></div>
+            <div>
+              <strong style="color:white;">Thonburi 1 Hospital</strong>
+              <span style="color:rgba(255,255,255,0.6);">Saturday · 14:00–17:00</span>
+            </div>
+          </div>
+        </div>
+        <div class="maps-grid">
+          <div class="map-item">
+            <p style="color:rgba(255,255,255,0.8);">Siriraj Hospital <span style="color:rgba(255,255,255,0.4);">· Tue 09:00–12:00</span></p>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1882.5172506743077!2d100.48389704181348!3d13.757237337802959!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30e2990abfaaf047%3A0x9d0addfc41f178c2!2sSiriraj%20Hospital!5e0!3m2!1sen!2sth!4v1797102946902!5m2!1sen!2sth" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <div class="map-item">
+            <p style="color:rgba(255,255,255,0.8);">SIPH <span style="color:rgba(255,255,255,0.4);">· Wed 09:00–12:00 &amp; Thu 16:00–19:00</span></p>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3875.3147028273575!2d100.48304777509017!3d13.759885886632606!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30e2990a6b606d03%3A0xfae24cbcaad7e9e1!2sSiriraj%20Piyamaharajkarun%20Hospital!5e0!3m2!1sen!2sth!4v1797102920945!5m2!1sen!2sth" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <div class="map-item">
+            <p style="color:rgba(255,255,255,0.8);">Thonburi 1 Hospital <span style="color:rgba(255,255,255,0.4);">· Sat 14:00–17:00</span></p>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3354.3036853914396!2d100.48051384352769!3d13.754493749352832!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30e299a410db3aeb%3A0x68733fd8e885ed0c!2sThonburi%20Hospital!5e0!3m2!1sen!2sth!4v1797102961056!5m2!1sen!2sth" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIDEOS: alt bg -->
+    <div class="section-block section-block-alt">
+      <div class="section-inner">
+        <div class="section-label" id="videos">Featured Videos</div>
+        <div class="video-long">
+          <iframe src="https://www.youtube.com/embed/O1tef_PfCYM" title="ชามือทิ้งไว้นาน" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          <iframe src="https://www.youtube.com/embed/s7PvipLOUqY" title="3 ทางเลือกรักษาโรคเดอกาแวง" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          <iframe src="https://www.youtube.com/embed/ONX2eRLBVls" title="Hand Surgery Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div style="margin-top:16px;">
+          <div class="shorts-grid">
+            <iframe src="https://www.youtube.com/embed/_v42Nn4YTSs" title="Short clip 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            <iframe src="https://www.youtube.com/embed/e2D_GTYGKsI" title="Short clip 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            <iframe src="https://www.youtube.com/embed/Oiaeuru_bx8" title="Short clip 3" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABOUT: white bg, narrow -->
+    <div class="section-block">
+      <div class="section-inner-narrow">
+        <div class="section-label">About Dr. Nutdanai</div>
+        <div class="edu-grid">
+          <div class="edu-card"><strong>MD — First-Class Honors &amp; Gold Medal</strong><span>Faculty of Medicine Siriraj Hospital, Mahidol University · 2016</span></div>
+          <div class="edu-card"><strong>Board Certified — Orthopaedic Surgery</strong><span>Royal College of Orthopaedic Surgeons of Thailand · 2023</span></div>
+          <div class="edu-card"><strong>Subspecialty Certificate — Hand &amp; Microsurgery</strong><span>Faculty of Medicine Siriraj Hospital, Mahidol University · 2024</span></div>
+          <div class="edu-card"><strong>ASSH International Traveling Fellowship</strong><span>Emory University · MGH · Curtis National Hand Center · Philadelphia Hand to Shoulder Center · 2025</span></div>
+          <div class="edu-card"><strong>PhD Candidate — Clinical Epidemiology</strong><span>Thammasat University (in progress)</span></div>
+          <div class="edu-card"><strong>Professional Memberships</strong><span>Royal College of Orthopaedic Surgeons of Thailand · Thai Hand Surgery Society (Committee Member)</span></div>
+        </div>
+        <div style="margin-top:20px;">
+          <div class="chips">
+            <span class="chip">Hand &amp; Wrist Surgery</span>
+            <span class="chip">Elbow Surgery &amp; Upper Extremity Trauma</span>
+            <span class="chip">Wrist &amp; Elbow Arthroscopy</span>
+            <span class="chip">Endoscopic &amp; Ultrasound-guided Minimally Invasive Surgery</span>
+            <span class="chip">Peripheral Nerve Surgery</span>
+            <span class="chip">Microsurgery</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PUBLICATIONS: alt bg -->
+    <div class="section-block section-block-alt">
+      <div class="section-inner">
+        <div class="section-label">Selected Publications</div>
+        <div class="pub-cards-grid">
+
+          <a href="https://pubmed.ncbi.nlm.nih.gov/32468266/" class="pub-card-new" target="_blank" rel="noopener">
+            <div class="pub-card-top">
+              <span class="pub-journal">European Journal of Orthopaedic Surgery &amp; Traumatology</span>
+              <span class="pub-year">2020</span>
+            </div>
+            <h3 class="pub-title">Minimal invasive plate osteosynthesis of humerus fractures</h3>
+            <p class="pub-excerpt">Outcomes and complications of minimally invasive plating in humeral shaft fractures — a clinical series from Siriraj Hospital.</p>
+            <span class="pub-link">View on PubMed →</span>
+          </a>
+
+          <a href="https://pubmed.ncbi.nlm.nih.gov/36681985/" class="pub-card-new" target="_blank" rel="noopener">
+            <div class="pub-card-top">
+              <span class="pub-journal">Journal of Neurosurgery</span>
+              <span class="pub-year">2023</span>
+            </div>
+            <h3 class="pub-title">Prediction model for outcome after nerve transfer surgery</h3>
+            <p class="pub-excerpt">A validated clinical prediction model to guide decision-making in peripheral nerve transfer — identifying patients most likely to benefit from surgery.</p>
+            <span class="pub-link">View on PubMed →</span>
+          </a>
+
+          <a href="https://pubmed.ncbi.nlm.nih.gov/39228421/" class="pub-card-new" target="_blank" rel="noopener">
+            <div class="pub-card-top">
+              <span class="pub-journal">Plastic and Reconstructive Surgery – Global Open</span>
+              <span class="pub-year">2025</span>
+            </div>
+            <h3 class="pub-title">Brachial plexus model validation</h3>
+            <p class="pub-excerpt">Validation of an anatomical model for brachial plexus injury — implications for surgical planning and nerve reconstruction.</p>
+            <span class="pub-link">View on PubMed →</span>
+          </a>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- CONNECT: dark bg -->
+    <div class="section-block section-block-dark">
+      <div class="section-inner-narrow" style="text-align:center;">
+        <div class="section-label" id="contact" style="align-items:center;">Connect</div>
+        <div class="social-wrap" style="justify-content:center;">
+          <a href="https://lin.ee/QlhUYMn" class="social-btn s-line" target="_blank" rel="noopener">LINE OA</a>
+          <a href="https://www.facebook.com/profile.php?id=61590465841595" class="social-btn s-fb" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.youtube.com/@doctornutdanai" class="social-btn s-yt" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://www.tiktok.com/@doctornutdanai" class="social-btn s-tiktok" target="_blank" rel="noopener">TikTok</a>
+          <a href="https://www.instagram.com/doctornutdanai" class="social-btn s-ig" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>© 2026 Hand Solution · <a href="links.html">All links</a></p>
+  </footer>
+
+</body>
+</html>

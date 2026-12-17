@@ -42,7 +42,19 @@
       background: var(--charcoal);
       padding: 120px 24px 60px;
       text-align: center;
+      position: relative;
+      overflow: hidden;
     }
+    .condition-hero .bg-figure {
+      position: absolute;
+      right: 0; top: 0; bottom: 0;
+      width: 55%;
+      opacity: 0.08;
+      object-fit: contain;
+      object-position: right center;
+      pointer-events: none;
+    }
+    .condition-hero .inner { position: relative; z-index: 1; }
     .condition-hero .tag {
       display: inline-block; background: var(--green); color: white;
       font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
@@ -52,15 +64,24 @@
     .condition-hero .thai { font-size: 1.1rem; color: var(--green); margin-bottom: 20px; }
     .condition-hero p { font-size: 1rem; color: rgba(255,255,255,0.7); max-width: 560px; margin: 0 auto; }
 
-    /* HERO IMAGE */
-    .hero-img-wrap {
-      max-width: 900px; margin: 0 auto;
-      height: 280px; background: rgba(255,255,255,0.05);
-      border-radius: var(--radius); margin-top: 36px;
-      overflow: hidden; display: flex; align-items: center; justify-content: center;
-      color: rgba(255,255,255,0.2); font-size: 0.8rem;
+    /* HERO VIDEO */
+    .hero-video-wrap {
+      max-width: 420px; margin: 36px auto 0;
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      background: rgba(255,255,255,0.05);
     }
-    .hero-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .hero-video-wrap video {
+      width: 100%; display: block;
+    }
+    .sound-btn {
+      position: absolute; bottom: 10px; right: 10px;
+      background: rgba(0,0,0,0.5); border: none; border-radius: 50%;
+      width: 36px; height: 36px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 1rem; backdrop-filter: blur(4px);
+    }
 
     /* QUICK CTA */
     .quick-cta {
@@ -163,14 +184,28 @@
 
 <!-- HERO -->
 <section class="condition-hero">
-  <span class="tag">Hand Condition</span>
-  <h1>Trigger Finger</h1>
-  <div class="thai">นิ้วล็อค</div>
-  <p>When a finger catches, clicks, or locks in a bent position — often worst in the morning and improving as you use your hand through the day.</p>
-  <div class="hero-img-wrap">
-    <img src="images/tf-hero.jpg" alt="Trigger Finger" onerror="this.parentElement.innerHTML='[ Photo coming soon ]'">
+  <img src="images/bg-tf.png" alt="" class="bg-figure">
+  <div class="inner">
+    <span class="tag">Hand Condition</span>
+    <h1>Trigger Finger</h1>
+    <div class="thai">นิ้วล็อค</div>
+    <p>When a finger catches, clicks, or locks in a bent position — often worst in the morning and improving as you use your hand through the day.</p>
+    <div class="hero-video-wrap">
+      <video id="heroVid" autoplay loop muted playsinline>
+        <source src="videos/tf.mp4" type="video/mp4">
+      </video>
+      <button class="sound-btn" onclick="toggleSound()" title="Toggle sound">🔇</button>
+    </div>
   </div>
 </section>
+<script>
+function toggleSound(){
+  var v=document.getElementById('heroVid');
+  var b=document.querySelector('.sound-btn');
+  v.muted=!v.muted;
+  b.textContent=v.muted?'🔇':'🔊';
+}
+</script>
 
 <!-- QUICK CTA -->
 <div class="quick-cta">

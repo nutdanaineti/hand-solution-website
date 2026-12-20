@@ -73,15 +73,8 @@
       position: relative;
       background: rgba(255,255,255,0.05);
     }
-    .hero-video-wrap video {
-      width: 100%; display: block;
-    }
-    .sound-btn {
-      position: absolute; bottom: 10px; right: 10px;
-      background: rgba(0,0,0,0.5); border: none; border-radius: 50%;
-      width: 36px; height: 36px; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      color: white; font-size: 1rem; backdrop-filter: blur(4px);
+    .hero-video-wrap img {
+      width: 100%; height: auto; display: block;
     }
 
     /* QUICK CTA */
@@ -192,21 +185,10 @@
     <div class="thai">นิ้วล็อค</div>
     <p>When a finger catches, clicks, or locks in a bent position — often worst in the morning and improving as you use your hand through the day.</p>
     <div class="hero-video-wrap">
-      <video id="heroVid" autoplay loop muted playsinline>
-        <source src="videos/tf.mp4" type="video/mp4">
-      </video>
-      <button class="sound-btn" onclick="toggleSound()" title="Toggle sound">🔇</button>
+      <img src="images/anim-tf.webp" alt="Trigger finger examination" width="800" height="450">
     </div>
   </div>
 </section>
-<script>
-function toggleSound(){
-  var v=document.getElementById('heroVid');
-  var b=document.querySelector('.sound-btn');
-  v.muted=!v.muted;
-  b.textContent=v.muted?'🔇':'🔊';
-}
-</script>
 
 <!-- QUICK CTA -->
 <div class="quick-cta">
